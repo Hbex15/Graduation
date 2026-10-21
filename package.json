@@ -1,0 +1,12 @@
+{
+  "name": "dna-center-apps-script",
+  "version": "0.0.0-r36",
+  "private": true,
+  "description": "Bound Google Apps Script; local mock checks only",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node scripts/check.cjs && node tests/format-start.cjs"
+  }
+}

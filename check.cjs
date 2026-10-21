@@ -1,0 +1,12 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const source = fs.readFileSync(path.join(__dirname, '../Code.gs'), 'utf8');
+new vm.Script(source, {filename: 'Code.gs'});
+const context = vm.createContext({console});
+vm.runInContext(source, context);
+const html = context.clipboardHtml_();
+const blocks = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
+if (!blocks.length) throw new Error('Không tìm thấy script giao diện nhúng để kiểm tra');
+blocks.forEach((block, index) => new vm.Script(block[1], {filename: `clipboard-${index}.js`}));
+console.log(`PASS: cú pháp Code.gs và ${blocks.length} script giao diện nhúng. Không gọi dịch vụ Google.`);
